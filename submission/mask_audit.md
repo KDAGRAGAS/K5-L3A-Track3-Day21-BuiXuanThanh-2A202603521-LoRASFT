@@ -40,4 +40,4 @@ Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
 
 ## Nhận xét của bạn
 
-trông rất ổn khi dùng finetune
+Loss chỉ rơi vào 37/1194 token (3.1%), đó là quyết định cuối của dòng: khối <tool_call> gọi assign_vehicle cùng token <|im_end|>. System prompt, câu hỏi của người dùng, các lượt gọi tool trước và mọi tool result đều chỉ là context, mang label −100, nên model đọc chúng nhưng không bị phạt trên chúng. Tool result bị loại vì đó là dữ liệu do database trả về, không phải thứ model cần tự viết ra. Nếu train lên phần này, model sẽ học cách tự bịa kết quả tool thay vì chờ tool chạy. Với mode everything, cả 1194 token đều mang loss, nên phần lớn gradient dồn vào việc học thuộc system prompt và tool result, còn quyết định thật chỉ chiếm 3%. Mỗi quyết định được tách thành một dòng, vì khi render cả trajectory một lần thì chỉ 1/4 lượt có prompt inference trùng với text lúc train.
